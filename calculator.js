@@ -17,6 +17,10 @@ function hasEmptyInput() {
 function getNumber(input) {
   return Number(input.value);
 }
+// Declaring a function to show message.
+function showResult(message) {
+  result.textContent = message;
+}
 
 // adding function to add button.
 add.addEventListener("click", function () {
@@ -25,9 +29,9 @@ add.addEventListener("click", function () {
 
   // Calling hasEmptyInput() to check if any input is empty
   if (hasEmptyInput()) {
-    result.textContent = "Please enter both numbers.";
+    showResult("Please enter both numbers.");
   } else {
-    result.textContent = a + b;
+    showResult(a + b);
   }
 });
 // adding function to subtract button.
@@ -37,9 +41,9 @@ subtract.addEventListener("click", function () {
 
   // Calling again hasEmptyInput() to check if any input is empty
   if (hasEmptyInput()) {
-    result.textContent = "Please enter both numbers.";
+    showResult("Please enter both numbers.");
   } else {
-    result.textContent = a - b;
+    showResult(a - b);
   }
 });
 // adding function to multiply button.
@@ -49,9 +53,9 @@ multiply.addEventListener("click", function () {
 
   // Calling again hasEmptyInput() to check if any input is empty
   if (hasEmptyInput()) {
-    result.textContent = "Please enter both numbers.";
+    showResult("Please enter both numbers.");
   } else {
-    result.textContent = a * b;
+    showResult(a * b);
   }
 });
 // adding function to divide button.
@@ -61,13 +65,13 @@ divide.addEventListener("click", function () {
 
   // Calling again hasEmptyInput() to check if any input is empty
   if (hasEmptyInput()) {
-    result.textContent = "Please enter both numbers.";
+    showResult("Please enter both numbers.");
   }
   // Checking for division by zero.
   else if (b === 0) {
-    result.textContent = "Cannot divide by zero!";
+    showResult("Cannot divide by zero!");
   } else {
-    result.textContent = a / b;
+    showResult(a / b);
   }
 });
 
@@ -75,5 +79,5 @@ divide.addEventListener("click", function () {
 clear.addEventListener("click", function () {
   firstNumber.value = "";
   secondNumber.value = "";
-  result.textContent = "";
+  showResult("");
 });
